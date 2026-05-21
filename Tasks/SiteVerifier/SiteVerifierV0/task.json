@@ -10,7 +10,7 @@
   "version": {
     "Major": 0,
     "Minor": 0,
-    "Patch": 31
+    "Patch": 32
   },
   "instanceNameFormat": "Verify URL $(siteUrl) with expected code $(expectedStatusCode)",
   "groups": [
@@ -154,6 +154,9 @@
   ],
   "execution": {
     "Node20_1": {
+      "target": "src/SiteVerifier.js"
+    },
+    "Node24": {
       "target": "src/SiteVerifier.js"
     }
   }

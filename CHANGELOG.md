@@ -2,6 +2,13 @@
 
 All notable changes to the **Site Verifier** Azure DevOps extension will be documented in this file.
 
+## [0.0.32] - 2026-05-21
+
+### Changed
+- Added **Node24** execution handler alongside existing `Node20_1`
+- Node.js 20 reached upstream EOL on 2026-04-30; Node24 is the current Azure Pipelines agent runtime (shipped since January 2026)
+- Kept `Node20_1` for backward compatibility with older self-hosted agents
+
 ## [0.0.31] - 2026-04-13
 
 ### Changed
