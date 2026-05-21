@@ -14,6 +14,9 @@ Tasks/**/**/tests/functional
 # Azure DevOps extension package file
 *.vsix
 
+# Internal release runbook (references homelab infra paths — keep local)
+RELEASE.md
+
 # Additional common ignores for Node.js and development environments
 .DS_Store
 *.log
