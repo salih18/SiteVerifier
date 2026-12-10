@@ -2,6 +2,20 @@
 
 All notable changes to the **Site Verifier** Azure DevOps extension will be documented in this file.
 
+## [0.0.33] - 2026-12-10
+
+### Security
+- Upgraded `axios` to `1.22`, `azure-pipelines-task-lib` to `5.283` and `cheerio` from `1.0.0-rc.12` to `1.2.0`
+- Pinned patched `css-what` and `brace-expansion` through npm `overrides`; `npm audit` reports 0 vulnerabilities
+
+### Changed
+- Built with TypeScript 6 on Node.js 24 (`ES2022` target); development tooling moved to Jest 30
+- Kept the `Node20_1` handler next to `Node24` for agents that cannot run Node 24. It will be removed before Azure Pipelines drops the Node 20 runner (announced for 2027-02-01)
+- `Node20_1` now needs a Node 20.19 or newer runner
+
+### Added
+- Smoke test that runs the built task against a local HTTP server
+
 ## [0.0.32] - 2026-05-21
 
 ### Changed

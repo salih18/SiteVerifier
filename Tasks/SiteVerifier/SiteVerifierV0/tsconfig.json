@@ -1,9 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES6",
+    "target": "ES2022",
     "module": "commonjs",
+    "types": ["node", "jest"],
+    "strict": false,
     "skipLibCheck": true,
-    "esModuleInterop": true,
+    "esModuleInterop": true
   },
-  "exclude": ["tests"]
+  "exclude": ["tests", "__mocks__", "jest.config.ts"]
 }

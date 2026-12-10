@@ -15,6 +15,11 @@ The **Site Verifier** task is essential for validating web services and APIs wit
 - [More Information](https://marketplace.visualstudio.com/items?itemName=site-verifier.239a924b-20fe-46d2-b9b1-f8fb92aae43b)
 
 
+## Requirements
+
+- The task runs on the agent's **Node.js 24** runner, and falls back to **Node.js 20** (20.19 or newer) on agents that cannot run Node 24.
+
+
 ## Configuration
 
 - Detailed configuration options are provided, including parameters for specifying URLs, expected status codes, authentication methods, request payloads, and response handling.
