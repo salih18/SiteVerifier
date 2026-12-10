@@ -23,7 +23,7 @@ function parseResponseData(
   response: AxiosResponse,
   responseFilterPath?: string
 ): any {
-  const contentType = response.headers["content-type"];
+  const contentType = response.headers["content-type"] as string | undefined;
   const { data } = response;
 
   if (!responseFilterPath) return data;

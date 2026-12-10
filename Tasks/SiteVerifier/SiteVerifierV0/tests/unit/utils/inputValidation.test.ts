@@ -14,7 +14,7 @@ const tlErrorSpy = jest.spyOn(tl, "error");
 const testValidateTaskInputs = (inputs: TaskInputs, expectedError?: string) => {
   it("should throw an error for an empty URL", () => {
     if (expectedError) {
-      expect(() => validateTaskInputs(inputs)).toThrowError(expectedError);
+      expect(() => validateTaskInputs(inputs)).toThrow(expectedError);
     } else {
       expect(() => validateTaskInputs(inputs)).not.toThrow();
     }
@@ -73,7 +73,7 @@ describe("validateTaskInputs", () => {
       authenticationMethod: "invalid" as "basic" | "header", // Invalid authentication method
     };
 
-    expect(() => validateTaskInputs(inputs)).toThrowError(
+    expect(() => validateTaskInputs(inputs)).toThrow(
       "Invalid authentication method: invalid"
     );
   });
@@ -170,7 +170,7 @@ describe("validateTaskInputs", () => {
       expectedStatusCode: 200,
       maxRetries: -1, // Negative value
     };
-    expect(() => validateTaskInputs(inputs)).toThrowError(
+    expect(() => validateTaskInputs(inputs)).toThrow(
       "Max retries must be a non-negative integer."
     );
   });
@@ -182,7 +182,7 @@ describe("validateTaskInputs", () => {
       expectedStatusCode: 200,
       delayBetweenRetries: Infinity, // Infinite value
     };
-    expect(() => validateTaskInputs(inputs)).toThrowError(
+    expect(() => validateTaskInputs(inputs)).toThrow(
       "Delay between retries must be a non-negative integer."
     );
   });
@@ -206,7 +206,7 @@ describe("validateEnvironmentVariables", () => {
     process.env = {}; // Empty environment variables
 
     // Expect the function to throw an error
-    expect(() => validateEnvironmentVariables(inputs)).toThrowError(
+    expect(() => validateEnvironmentVariables(inputs)).toThrow(
       "Missing required environment variables based on task configuration."
     );
 
@@ -227,7 +227,7 @@ describe("validateEnvironmentVariables", () => {
     process.env = {}; // Empty environment variables
 
     // Expect the function to throw an error
-    expect(() => validateEnvironmentVariables(inputs)).toThrowError(
+    expect(() => validateEnvironmentVariables(inputs)).toThrow(
       "Missing required environment variables based on task configuration."
     );
 
