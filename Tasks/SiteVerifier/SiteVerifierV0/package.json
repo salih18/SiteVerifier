@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "build": "tsc -p .",
+    "build": "tsc -p . && node scripts/css-what-cjs.js",
     "test": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/unit"
   },
@@ -32,6 +32,6 @@
     "brace-expansion@^1.1.7": "^1.1.22"
   },
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=20.9.0"
   }
 }

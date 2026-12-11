@@ -2,6 +2,11 @@
 
 All notable changes to the **Site Verifier** Azure DevOps extension will be documented in this file.
 
+## [0.0.34] - 2026-12-11
+
+### Fixed
+- The task no longer crashes at start with `ERR_REQUIRE_ESM` on Node 20 older than 20.19 (a regression in 0.0.33, which was never published). `css-what` is converted to CommonJS at build time, so the patched version stays
+
 ## [0.0.33] - 2026-12-10
 
 ### Security
@@ -11,7 +16,6 @@ All notable changes to the **Site Verifier** Azure DevOps extension will be docu
 ### Changed
 - Built with TypeScript 6 on Node.js 24 (`ES2022` target); development tooling moved to Jest 30
 - Kept the `Node20_1` handler next to `Node24` for agents that cannot run Node 24. It will be removed before Azure Pipelines drops the Node 20 runner (announced for 2027-02-01)
-- `Node20_1` now needs a Node 20.19 or newer runner
 
 ### Added
 - Smoke test that runs the built task against a local HTTP server
