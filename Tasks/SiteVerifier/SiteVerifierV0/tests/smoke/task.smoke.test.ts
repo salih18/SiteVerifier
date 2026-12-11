@@ -8,6 +8,9 @@ import * as path from "path";
 
 const entry = path.resolve(__dirname, "../../src/SiteVerifier.js");
 const node = process.env.SMOKE_NODE || process.execPath;
+// Node older than 20.19 cannot require() an ES module. Reproduce that on the
+// current runtime; with SMOKE_NODE the chosen runtime behaves as it really does.
+const nodeFlags = process.env.SMOKE_NODE ? [] : ["--no-experimental-require-module"];
 
 let server: http.Server;
 let base: string;
@@ -51,7 +54,7 @@ function runTask(inputs: Record<string, string>): Promise<string> {
     env[`INPUT_${name.toUpperCase()}`] = value;
   }
   return new Promise((resolve, reject) => {
-    execFile(node, [entry], { env }, (error, stdout) =>
+    execFile(node, [...nodeFlags, entry], { env }, (error, stdout) =>
       error ? reject(error) : resolve(stdout)
     );
   });
